@@ -9,6 +9,7 @@ on:
       - ".nojekyll"
       - "assets/**"
       - "AdventuresInMath/**"
+      - "OrganicChemistryFlashCards/**"
       - "appsec-review/**"
       - "explorer/**"
       - ".github/workflows/deploy-pages.yml"
@@ -58,7 +59,7 @@ jobs:
           set -euo pipefail
           mkdir -p _site
           cp central/index.html central/404.html central/CNAME central/.nojekyll _site/
-          cp -R central/assets central/AdventuresInMath central/appsec-review central/explorer _site/
+          cp -R central/assets central/AdventuresInMath central/OrganicChemistryFlashCards central/appsec-review central/explorer _site/
           test -s math/output/pdf/ordered_field_reference.pdf
           cp math/output/pdf/ordered_field_reference.pdf _site/AdventuresInMath/ordered_field_reference.pdf
           # The public entry point leads to the ChatGPT-authorized app.
@@ -69,6 +70,7 @@ jobs:
           node --check _site/AdventuresInMath/flashcards/sw.js
           test -s appsec/review-process.html
           cp appsec/review-process.html _site/appsec-review/review-process.html
+          test -s _site/OrganicChemistryFlashCards/flashcards/index.html
           test -s _site/index.html
           test -s _site/assets/css/site.css
       - name: Configure GitHub Pages
